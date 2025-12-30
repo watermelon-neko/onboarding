@@ -44,3 +44,28 @@ test("accepts zero", () => {
   const result = convert("temperature", 0, "C", "F");
   strictEqual(result, 32);
 });
+
+// Tests for unknown unit codes
+test("rejects unknown temperature unit codes", () => {
+  throws(
+    () => convert("temperature", 100, "X", "F"),
+    /unsupported.*temperature.*conversion/i,
+    "Should throw error for unknown temperature unit"
+  );
+});
+
+test("rejects unknown distance unit codes", () => {
+  throws(
+    () => convert("distance", 100, "m", "ft"),
+    /unsupported.*distance.*conversion/i,
+    "Should throw error for unknown distance unit"
+  );
+});
+
+test("rejects unknown weight unit codes", () => {
+  throws(
+    () => convert("weight", 100, "kg", "lb"),
+    /unsupported.*weight.*conversion/i,
+    "Should throw error for unknown weight unit"
+  );
+});
